@@ -68,7 +68,7 @@ ax.axvline("01-01-2015", color="black", ls="--")
 ax.legend(["Training Set", "Test Set"])
 plt.show()
 
-####################################################################### More robust time series cross-validation######################################
+####################################################################### More robust time series cross-validation ######################################
 from sklearn.model_selection import TimeSeriesSplit
 tss = TimeSeriesSplit(n_splits=5, test_size=24*365*1, gap=24)
 
@@ -222,7 +222,7 @@ reg.fit(X_all, y_all,
 df.index_max()
 
 ################################################## Create future dataframe
-future = pd.date_range('2018-08-03', '2019-08-01', freq='1h')
+future = pd.date_range('2018-08-03', '2019-08-01', freq='1h') # Interestingly out of thin air
 future_df = pd.DataFrame(index=future)
 future_df['isFuture'] = True
 df['isFuture'] = False
@@ -232,7 +232,7 @@ df_and_future = creative_features(df_and_future)
 df_and_future = add_lags(df_and_future)
 
 ######## Adding features to the future data frame
-future_with_features = df_and_future.query('isFuture').copy()
+future_with_features = df_and_future.query('isFuture').copy() # still getting confused with making or not making a copy
 future_with_features
 
 ############################################################## Predicting the future#############################################
